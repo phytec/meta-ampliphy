@@ -3,10 +3,21 @@
 RAUC_SYSTEM_CONF="/usr/lib/rauc/system.conf"
 ROOT_DEV=$(mount | grep -w "/" | cut -d " " -f 1)
 if [ ! -e "$RAUC_SYSTEM_CONF" ]; then
-        # Distro without RAUC detected. Boot partition is assumed to be always
-        # p1 of the same device as the rootfs.
-        test "/dev/$1" = "${ROOT_DEV%p*}p1"
-        exit $?
+        # Distro without RAUC detected. Look at if there's a partition with
+        # PARTLABEL "boot*" on the same device as the rootfs. if there are
+        # multiple boot* partitions, then use the default case (p1).
+        bootpart=$(blkid -s PARTLABEL -o value ${ROOT_DEV%p*}p* 2>/dev/null | grep "LABEL=\"boot" | \
+        awk ' NR == 1 {tmp = substr($1, 1, length($1) - 1)} END { if ( NR != 1 ) tmp = 0; print tmp }' )
+
+        # If so, check if the given device is that partition.
+        if [ $bootpart != "0" ]; then
+                test "/dev/$1" = "$bootpart"
+                exit $?
+        else
+                # Else Boot partition is assumed to be always p1
+                test "/dev/$1" = "${ROOT_DEV%p*}p1"
+                exit $?
+        fi
 fi
 
 PARSED_CONF=$(awk '/\[/{prefix=$0; next} $1{print prefix $0}' $RAUC_SYSTEM_CONF)
