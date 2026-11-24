@@ -15,6 +15,7 @@ BOOTLOADER_HABV4_SRK_INDEX ??= "0"
 AHAB_SRK_TABLE_BIN ?= "${CERT_PATH}/nxp_ahab_pki/crts/SRK_1_2_3_4_table.bin"
 AHAB_SRK_PUB_CERT ?= "${CERT_PATH}/nxp_ahab_pki/crts/SRK1_sha512_secp521r1_v3_usr_crt.pem"
 AHAB_SRK_INDEX ?= "0"
+AHAB_SRK_REVOCATIONS ?= "0x0"
 
 # for TI K3
 BOOTLOADER_TI_K3_MPK_KEY ??= "${CERT_PATH}/ti_k3/keys/phytecSMPK.pem"
