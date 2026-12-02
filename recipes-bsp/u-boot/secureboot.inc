@@ -44,6 +44,7 @@ concat_dtb:mx8m-mainline-bsp() {
 UBOOT_ENV_FLAGS_LIST_STATIC ?= "BOOT_ORDER:sw,BOOT_system0_LEFT:dw,BOOT_system1_LEFT:dw"
 
 EXTRA_OEMAKE:append:k3 = ' KCFLAGS=-DCFG_ENV_FLAGS_LIST_STATIC=\\\"${UBOOT_ENV_FLAGS_LIST_STATIC}\\\"'
+EXTRA_OEMAKE:append:mx8m-generic-bsp = ' KCFLAGS=-DCFG_ENV_FLAGS_LIST_STATIC=\\\"${UBOOT_ENV_FLAGS_LIST_STATIC}\\\"'
 
 set_fitimage_key() {
     cp "${FITIMAGE_PUBKEY_SIGNATURE_PATH}" "${S}/arch/arm/dts/"
