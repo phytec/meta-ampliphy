@@ -673,16 +673,41 @@ def get_layer_public_remote_url(d, layer_path, layer_name):
     # schema validation; publish the equivalent ssh:// url instead.
     return _cyclonedx_renderer(d).git_url_as_uri(public_remote_url)
 
+def _cyclonedx_base_purl(d):
+    """
+    Return the base PURL of the recipe, that is the PURL without any qualifiers.
+
+    oe-core provides this as oe.purl.get_base_purl() since oe-core commit
+    874b2d301d ("spdx: Add yocto PURLs"). Older Yocto versions have no
+    meta/lib/oe/purl.py. Derive the identical pkg:yocto/<layername>/<bpn>@<pv>
+    here from the variables that core helper reads.
+    """
+    import urllib.parse
+
+    prefix = "pkg:yocto"
+    layername = d.getVar("FILE_LAYERNAME")
+    bpn = d.getVar("BPN")
+    pv = d.getVar("PV")
+
+    def quote(value):
+        return urllib.parse.quote(value, safe="")
+
+    name = f"{quote(bpn.lower())}@{quote(pv)}"
+
+    if layername:
+        return f"{prefix}/{quote(layername.lower())}/{name}"
+
+    return f"{prefix}/{name}"
+
 def image_purl_facts(d):
     """
     Collect the base PURL and the layer facts of the image PURL. Returns a
     (base_purl, layer_version, repository_url) tuple; facts that cannot be
     resolved are None and the renderer omits the matching qualifier.
     """
-    import oe.purl
     import oe.buildcfg
 
-    base_purl = oe.purl.get_base_purl(d)
+    base_purl = _cyclonedx_base_purl(d)
     source_layer = find_local_source_layer(d, d.getVar("FILE"))
     if source_layer is None:
         bb.warn("cyclonedx-export: the image recipe is outside the configured layers, not adding layer qualifiers to the image PURL")
