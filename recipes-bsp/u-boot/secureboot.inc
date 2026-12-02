@@ -22,6 +22,14 @@ SRC_URI:append:mx9-generic-bsp = " \
     file://ahab.cfg \
 "
 
+# binman (nxp-imx8mcst) signs flash.bin with cst using the HABv4 keys below.
+DEPENDS:append:mx8m-mainline-bsp = " imx-cst-native"
+do_compile:prepend:mx8m-mainline-bsp() {
+    export SRK_TABLE="${BOOTLOADER_SIGN_SRKFUSE_PATH}"
+    export CSF_KEY="${BOOTLOADER_SIGN_CSF_PATH}"
+    export IMG_KEY="${BOOTLOADER_SIGN_IMG_PATH}"
+}
+
 # default-env.cfg enables ENV_WRITEABLE_LIST, which rejects any variable
 # imported from the stored environment unless it is marked writeable in
 # CFG_ENV_FLAGS_LIST_STATIC.
