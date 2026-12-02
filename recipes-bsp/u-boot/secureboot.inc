@@ -30,6 +30,13 @@ do_compile:prepend:mx8m-mainline-bsp() {
     export IMG_KEY="${BOOTLOADER_SIGN_IMG_PATH}"
 }
 
+# WORKAROUND: u-boot.dtb already has the FIT keys; concat_dtb would
+# break flash.bin. Drop once securiphy signs the kernel FIT with
+# FIT_KERNEL_SIGN_ENABLE instead of UBOOT_SIGN_ENABLE.
+concat_dtb:mx8m-mainline-bsp() {
+    :
+}
+
 # default-env.cfg enables ENV_WRITEABLE_LIST, which rejects any variable
 # imported from the stored environment unless it is marked writeable in
 # CFG_ENV_FLAGS_LIST_STATIC.
