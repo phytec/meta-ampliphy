@@ -1,0 +1,15 @@
+DISTRO_FEATURES += "vendor"
+
+PREFERRED_VERSION_gstreamer1.0:mx8m-generic-bsp ?= "1.24.7.imx"
+PREFERRED_VERSION_gstreamer1.0-plugins-bad:mx8m-generic-bsp ?= "1.24.7.imx"
+PREFERRED_VERSION_gstreamer1.0-plugins-base:mx8m-generic-bsp ?= "1.24.7.imx"
+PREFERRED_VERSION_gstreamer1.0-plugins-good:mx8m-generic-bsp ?= "1.24.7.imx"
+PREFERRED_VERSION_gstreamer1.0-plugins-good-qt:mx8m-generic-bsp = "1.24.7.imx"
+PREFERRED_VERSION_gstreamer1.0-libav:mx8m-generic-bsp       = "1.24.0.imx"
+
+PREFERRED_VERSION_gstreamer1.0:mx8x-nxp-bsp ?= "1.24.7.imx"
+PREFERRED_VERSION_gstreamer1.0-plugins-bad:mx8x-nxp-bsp ?= "1.24.7.imx"
+PREFERRED_VERSION_gstreamer1.0-plugins-base:mx8x-nxp-bsp ?= "1.24.7.imx"
+PREFERRED_VERSION_gstreamer1.0-plugins-good:mx8x-nxp-bsp ?= "1.24.7.imx"
+PREFERRED_VERSION_gstreamer1.0-plugins-good-qt:mx8x-nxp-bsp ?= "1.24.7.imx"
+PREFERRED_VERSION_gstreamer1.0-libav:mx8x-nxp-bsp ?= "1.24.0.imx"
