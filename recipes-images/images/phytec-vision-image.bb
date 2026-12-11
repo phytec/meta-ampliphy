@@ -15,6 +15,7 @@ IMAGE_INSTALL += "\
     \
     packagegroup-gstreamer \
     packagegroup-camera \
+    packagegroup-python-bindings \
     \
     opencv \
     opencv-samples \
