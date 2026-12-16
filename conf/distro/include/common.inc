@@ -26,6 +26,7 @@ AMPLIPHY_VERSION:k3r5-am64xx = "${AMPLIPHY_VERSION:am64xx}"
 AMPLIPHY_VERSION:am67xx = "BSP-Yocto-Ampliphy-AM67x-PD26.1.0"
 AMPLIPHY_VERSION:k3r5-am67xx = "${AMPLIPHY_VERSION:am67xx}"
 AMPLIPHY_VERSION:j721s2 = "BSP-Yocto-Ampliphy-AM68x-wrynose"
+AMPLIPHY_VERSION:am62lxx = "BSP-Yocto-Ampliphy-AM62Lx-PD26.1-rc1"
 
 # AMPLIPHY_VERSION's development-build marker '-devel'
 AMPLIPHY_VERSION:append = "${@ '' if d.getVar('BB_PHY_BUILDTYPE') == "RELEASE" else '-devel' }"
