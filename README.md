@@ -54,8 +54,8 @@ ampliPHY provides bitbake variables below:
     Attention: That could lead to OSS license violations when sharing those binaries
     with external parties!
 
-  You can read a '-devel' marked version (e.g. 'PD24.1.0-devel') as:
-    "based on PD24.1.0, but contains developer-changes on top"
+  You can read a '-devel' marked version (e.g. '24.1.0-devel') as:
+    "based on 24.1.0, but contains developer-changes on top"
 
   Use the environment variable `BB_PHY_BUILDTYPE` to influence the behavior of
   development-build marker '-devel'. When `BB_PHY_BUILDTYPE` was set to
