@@ -19,6 +19,26 @@ Variable Glossary
 
 ampliPHY provides bitbake variables below:
 
+* `DISTRO_VERSION` - Release version (e.g. `24.1.2`), defaulting to
+  `${AMPLIPHY_VERSION}`. Other layers can set `DISTRO_VERSION` directly;
+  an explicit value does not automatically get the build ID or `-devel` suffix.
+
+* `AMPLIPHY_RELEASE_NAME` - BSP release name without the version (e.g.
+  `BSP-Yocto-Ampliphy-i.MX8MP`).
+
+* `AMPLIPHY_RELEASE_UID` - The BSP release name and ampliPHY version
+  combined, with `PD` added for versions that start with a digit. For
+  release builds without a build ID, it matches the manifest's `release_uid`
+  (e.g. `BSP-Yocto-Ampliphy-i.MX8MP-PD24.1.2`). The SDK version and RAUC
+  bundle description use this identifier, including any build suffixes from
+  `AMPLIPHY_VERSION` but ignoring overrides of `DISTRO_VERSION`.
+
+* `AMPLIPHY_BUILD_ID` - Optional build identifier appended to
+  `AMPLIPHY_VERSION` before the `-devel` suffix. It can be a date, a CI run
+  number, or another filename-safe label (e.g. `ci-123`). To supply it from
+  the shell, export `AMPLIPHY_BUILD_ID` and add it to
+  `BB_ENV_PASSTHROUGH_ADDITIONS`.
+
 * `BB_PHY_BUILDTYPE` - Shell environment variable to specify when a
   build-execution shall be treated as an official release build.
 
@@ -43,11 +63,6 @@ ampliPHY provides bitbake variables below:
   release-build and '-devel' will not be appended. Instead, if
   `BB_PHY_BUILDTYPE` is unset or empty '-devel' will be appended to the
   `AMPLIPHY_VERSION`.
-
-  `DISTRO_VERSION` defaults to `AMPLIPHY_VERSION` (set with `=`), so other (KSP)
-  layers can set `DISTRO_VERSION` themselves. In that case the '-devel' marker
-  is not appended automatically; reference `${AMPLIPHY_VERSION}` or add the
-  marker in that layer.
 
      Example to start a "release build":
      ```bash

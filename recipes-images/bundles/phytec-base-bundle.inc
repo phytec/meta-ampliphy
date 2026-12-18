@@ -6,7 +6,7 @@ do_bundle[depends] += "phytec-dev-ca-native:do_install"
 inherit bundle image-artifact-names
 
 DEPENDS += "phytec-dev-ca-native ${DEP_BOOTLOADER} libp11-native"
-RAUC_BUNDLE_DESCRIPTION ?= "PHYTEC rauc bundle based on ${DISTRO_VERSION}"
+RAUC_BUNDLE_DESCRIPTION ?= "PHYTEC rauc bundle based on ${AMPLIPHY_RELEASE_UID}"
 
 RAUC_BUNDLE_FORMAT ?= "verity"
 RAUC_BUNDLE_COMPATIBLE ?= "${MACHINE}"
